@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Board {
     public String[][] board;
 
@@ -10,10 +12,32 @@ public class Board {
         }
     }
 
-    public void shoot(int row, int col, Player player) {
-        board[row - 1][col -1] = player.getSynbol();
+    public boolean shoot(int row, int col, Player player) {
+        if (board[row - 1][col - 1].equals(".")) {
+            board[row - 1][col -1] = player.getSynbol();
+            return true;
+        }
+        return false;
     }
-    
+
+    public boolean wins(Player player) {
+        boolean wins = false;
+
+        for (int row = 0; row < board.length; row++) {
+            for (int col = 0; col < board[0].length; col++) {
+                if (player.getName().equals(row == 3 && col == 3)) {
+                    if (player.getName().equals(row == 3 && col == 2)) {
+                        if (player.getName().equals(row == 3 && col == 1)) {
+                            System.out.println("El jugador " + player.getName() + "ganó");
+                            return wins = true;
+                        }
+                    }
+                }
+            }
+        }
+        return wins;
+    }
+
     @Override
     public String toString() {
         String s = "   ";
