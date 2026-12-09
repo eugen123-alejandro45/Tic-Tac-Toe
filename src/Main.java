@@ -19,6 +19,11 @@ public class Main {
             System.out.println(currentPlayer.getName() + "(" + currentPlayer.getSynbol() + ") enter column:");
             int col = input.nextInt();
             if (board.shoot(row,col,currentPlayer)) {
+                if (board.wins(currentPlayer)) {
+                    System.out.println(board);
+                    System.out.println("You win " + currentPlayer.getName());
+                    gameOver = true;
+                }
                 if (currentPlayer == p1) {
                     currentPlayer = p2;
                 } else {

@@ -21,21 +21,48 @@ public class Board {
     }
 
     public boolean wins(Player player) {
-        boolean wins = false;
-
+        //fila
         for (int row = 0; row < board.length; row++) {
+            int aciertos = 0;
             for (int col = 0; col < board[0].length; col++) {
-                if (player.getName().equals(row == 3 && col == 3)) {
-                    if (player.getName().equals(row == 3 && col == 2)) {
-                        if (player.getName().equals(row == 3 && col == 1)) {
-                            System.out.println("El jugador " + player.getName() + "ganó");
-                            return wins = true;
-                        }
+                if (board[row][col].equals(player.getSynbol())) {
+                    aciertos++;
+                    if (aciertos == 3) {
+                        return true;
                     }
                 }
             }
         }
-        return wins;
+        //Columna
+        for (int col = 0; col < board[0].length; col++) {
+            int aciertos = 0;
+            for (int row = 0; row < board.length; row++) {
+                if (board[row][col].equals(player.getSynbol())) {
+                    aciertos++;
+                    if (aciertos == 3) {
+                        return true;
+                    }
+                }
+            }
+        }
+        // Diagonal natural
+        int aciertos = 0;
+        for (int i = 0; i < board.length; i++) {
+            if (board[i][i].equals(player.getSynbol())) {
+                aciertos++;
+                if (aciertos == 3) {
+                    return true;
+                }
+            }
+        }
+        //Diagonal invertida
+        aciertos = 0;
+        for (int row = 0; row < board.length; row++) {
+            if (board[row][2 - row].equals(player.getSynbol())) {
+                aciertos++;
+            }
+        }
+        return false;
     }
 
     @Override
